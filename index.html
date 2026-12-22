@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi workflow · ChatGPT + CapCut</title>
+<meta name="description" content="El workflow de edrian.exe para montar un canal de YouTube con ChatGPT y el plugin de CapCut: cómo se instala y los prompts para copiar.">
+<meta name="robots" content="noindex">
+<style>
+  /* v2 · 22-dic-2026 · misma plantilla que «Mi workflow» del vídeo 2 (promo capcut dreamina video2\workflow_web). SIN publicar. */
+  :root { --bg:#0b0d12; --card:#12151d; --linea:#1f2430; --txt:#eef1f6; --mut:#9aa3b2; --cian:#23E6FF; --key:#1a2a30; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--txt); font:16px/1.55 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .wrap { max-width:680px; margin:0 auto; padding:24px 16px 64px; }
+  h1 { font-size:28px; line-height:1.12; margin:8px 0 8px; letter-spacing:-.01em; }
+  h1 span { color:var(--cian); }
+  .sub { color:var(--mut); margin:0 0 6px; }
+  .btns { position:sticky; top:0; z-index:5; background:linear-gradient(var(--bg) 82%, transparent); padding:12px 0 16px; display:flex; gap:10px; }
+  a.btn { flex:1 1 0; border-radius:12px; padding:14px 10px; font-size:16px; font-weight:800; text-align:center; text-decoration:none; }
+  a.btn.pri { background:var(--cian); color:#031015; box-shadow:0 0 24px rgba(35,230,255,.3); }
+  a.btn.sec { background:var(--card); color:var(--txt); border:1px solid #2a3140; }
+  section { background:var(--card); border:1px solid var(--linea); border-radius:14px; padding:16px 16px 18px; margin:0 0 14px; }
+  .parte { color:var(--mut); font-size:13.5px; font-weight:800; letter-spacing:.08em; margin:26px 2px 10px; display:flex; align-items:center; gap:10px; }
+  .parte b { color:var(--cian); }
+  .parte::after { content:""; flex:1; height:1px; background:var(--linea); }
+  .n { display:inline-grid; place-items:center; width:28px; height:28px; border-radius:50%; background:var(--cian); color:#031015; font-weight:800; margin-right:10px; flex:none; }
+  h2 { font-size:19px; line-height:1.25; margin:0 0 10px; display:flex; align-items:center; }
+  h2 small { font-size:12.5px; font-weight:700; color:var(--mut); border:1px solid #2a3140; border-radius:6px; padding:1px 7px; margin-left:8px; }
+  p { margin:0 0 12px; }
+  p:last-child { margin-bottom:0; }
+  .donde { color:var(--cian); font-size:13.5px; font-weight:700; letter-spacing:.02em; margin:0 0 8px; }
+  a.enl { color:var(--cian); font-weight:700; text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere; }
+  img { display:block; width:100%; height:auto; border-radius:10px; border:1px solid var(--linea); margin:0 0 12px; background:#fff; }
+  .pet { position:relative; background:var(--key); border:1px dashed rgba(35,230,255,.5); border-radius:10px; padding:12px 12px 46px; margin:0 0 12px; font-size:15px; }
+  .pet span { display:block; white-space:pre-line; }
+  .pet button { position:absolute; right:10px; bottom:9px; border:0; border-radius:8px; padding:7px 12px; font-size:13.5px; font-weight:800; background:var(--cian); color:#031015; cursor:pointer; }
+  .pet button.ok { background:#2ee6a0; }
+  .estrecho { max-width:330px; margin-left:auto; margin-right:auto; }
+  .ojo { border-left:3px solid var(--cian); padding:2px 0 2px 12px; color:var(--mut); font-size:15px; }
+  .ojo b { color:var(--txt); }
+  details { margin:0 0 12px; }
+  summary { cursor:pointer; color:var(--cian); font-weight:700; margin:0 0 10px; }
+  ul.lista { margin:0; padding-left:20px; }
+  ul.lista li { margin:0 0 8px; }
+  ul.lista li:last-child { margin-bottom:0; }
+  .fin { border-color:rgba(35,230,255,.45); }
+  footer { color:var(--mut); font-size:13px; margin-top:24px; border-top:1px solid var(--linea); padding-top:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Mi workflow: <span>un canal de YouTube con ChatGPT y CapCut</span></h1>
+  <p class="sub">Lo que hice en el vídeo, paso a paso y con los prompts para copiar. Primero se instala el plugin de CapCut en ChatGPT, una sola vez. Después, el vídeo.</p>
+
+  <div class="btns">
+    <a class="btn pri" href="https://www.capcut.com/tools/capcut-x-codex?utm_medium=social&amp;utm_source=instagram&amp;utm_campaign=edrian.exe" target="_blank" rel="noopener">Página de CapCut</a>
+    <a class="btn sec" href="https://chatgpt.com/download" target="_blank" rel="noopener">Descargar ChatGPT</a>
+  </div>
+
+  <section>
+    <h2>Antes de empezar</h2>
+    <ul class="lista">
+      <li><b>Un ordenador</b>, Windows o Mac. Desde el móvil o desde la web de ChatGPT no se puede instalar.</li>
+      <li><b>Una cuenta de ChatGPT</b> y <b>una de CapCut</b>.</li>
+      <li><b>Créditos de CapCut.</b> Generar los clips los gasta. Antes de cada clic ves cuántos.</li>
+    </ul>
+  </section>
+
+  <div class="parte"><b>PARTE 1</b> INSTALARLO · UNA SOLA VEZ</div>
+
+  <section>
+    <h2><span class="n">1</span>Descarga ChatGPT para ordenador</h2>
+    <p class="donde">CHATGPT · APLICACIÓN DE ESCRITORIO</p>
+    <p>Entra en <a class="enl" href="https://chatgpt.com/download" target="_blank" rel="noopener">chatgpt.com/download</a>, descarga la aplicación, ábrela e inicia sesión con tu cuenta.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">2</span>Cambia a Codex</h2>
+    <p class="donde">CHATGPT · EL MENÚ DE ARRIBA A LA IZQUIERDA</p>
+    <img class="estrecho" src="img/02_menu.jpg" alt="La esquina de arriba a la izquierda de la aplicación de ChatGPT, con el menú en Codex" loading="lazy">
+    <p>Arriba a la izquierda hay un menú para elegir entre ChatGPT y Codex. Elige Codex. El plugin se instala desde ahí.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">3</span>Copia el texto de instalación</h2>
+    <p class="donde">LA PÁGINA DE CAPCUT</p>
+    <p>Abre <a class="enl" href="https://www.capcut.com/tools/capcut-x-codex?utm_medium=social&amp;utm_source=instagram&amp;utm_campaign=edrian.exe" target="_blank" rel="noopener">capcut.com/tools/capcut-x-codex</a>. Está en inglés. Debajo del título hay un cuadro con un texto y el botón «Copy». Púlsalo.</p>
+    <img src="img/03_capcut_copy.jpg" alt="La página de CapCut con el texto de instalación y el botón Copy marcado" loading="lazy">
+    <p class="ojo"><b>Donde pone «US only» habla de la tienda de plugins.</b> Desde fuera de Estados Unidos se instala con este texto, que es como lo tengo yo.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">4</span>Pégalo en un chat nuevo</h2>
+    <p class="donde">CHATGPT · CHAT NUEVO</p>
+    <p>Pega el texto y envíalo. ChatGPT descarga el plugin y lo instala. Por el camino te abre la página de CapCut para que autorices tu cuenta: inicia sesión y acepta.</p>
+    <p class="ojo"><b>Si se te pasa la autorización,</b> pega el texto otra vez y te la vuelve a pedir.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">5</span>Comprueba que responde</h2>
+    <p class="donde">CHATGPT · CHAT NUEVO</p>
+    <div class="pet"><span>Busca en CapCut tres músicas tranquilas para un vídeo corto.</span><button type="button">Copiar</button></div>
+    <img src="img/05_comprueba.jpg" alt="ChatGPT contesta con tres músicas encontradas en CapCut" loading="lazy">
+    <p>Si te contesta con tres músicas, ya está instalado. Si te pide iniciar sesión, repite el paso 4.</p>
+  </section>
+
+  <div class="parte"><b>PARTE 2</b> TU PRIMER VÍDEO</div>
+
+  <section>
+    <h2><span class="n">6</span>Busca el nicho <small>opcional</small></h2>
+    <p class="donde">CHATGPT · CHAT NUEVO</p>
+    <p>Si no sabes de qué hacer el canal, pega esto. ChatGPT busca en internet, te devuelve una tabla con 8 nichos y se queda con 3.</p>
+    <div class="pet"><span>Quiero abrir un canal de YouTube sin salir en cámara. Los vídeos serán verticales, de menos de un minuto, hechos con clips generados por inteligencia artificial, con voz narrada y subtítulos.
+
+Busca en internet y proponme 8 nichos. Ponlos en una tabla con estas columnas:
+
+1. Nicho, en una frase.
+2. Tres canales que ya lo hacen, con su enlace y sus suscriptores.
+3. ¿Se puede contar solo con clips generados? (sin caras de personas reales, sin marcas y sin personajes que tengan dueño)
+4. ¿Los vídeos caducan o se siguen viendo dentro de un año?
+5. De dónde sale el dinero en ese nicho (anuncios, afiliación o producto propio), con un ejemplo real.
+6. Cuánta competencia hay: muchos canales grandes, pocos, o ninguno.
+
+Después compáralos y quédate con 3. De cada uno dime por qué lo eliges, cuál es su mayor riesgo y 10 títulos para la primera semana.
+
+Reglas:
+- No inventes cifras. Si no encuentras un dato, escribe «no encontrado».
+- Pon el enlace de donde sale cada dato.
+- No me prometas ingresos.</span><button type="button">Copiar</button></div>
+    <img src="img/06_busca.jpg" alt="El registro de ChatGPT: buscó en la web 78 veces y encontró 24 canales" loading="lazy">
+    <img src="img/06_nichos.jpg" alt="El final de la respuesta de ChatGPT, con el nicho que elegiría" loading="lazy">
+    <p class="ojo"><b>Déjalo trabajar.</b> A mí, en una sola tanda, me buscó en la web 78 veces.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">7</span>Dile tu tema y pide el guion</h2>
+    <p class="donde">CHATGPT · EL MISMO CHAT</p>
+    <p>Yo le dije que a mí me gustan los videojuegos. Cambia lo que va entre corchetes por lo tuyo.</p>
+    <div class="pet"><span>Quiero abrir un canal de YouTube sin salir en cámara, con vídeos verticales de menos de un minuto hechos con clips generados por inteligencia artificial. Mi tema es este: [ESCRIBE AQUÍ TU TEMA: una afición, algo de lo que sabes o de lo que hablarías sin cansarte].
+
+Ponle nombre al canal, dame 10 títulos para la primera semana y escríbeme el guion del primer vídeo: vertical, de unos 25 segundos, en 5 escenas, con la narración de cada escena en español. Usa un dato que esté bien documentado y dame el enlace de la fuente.
+
+Condiciones para los clips, porque se van a generar con inteligencia artificial: sin personajes, logotipos ni imágenes que tengan dueño, sin caras de personas reales, sin texto y sin números en la imagen.</span><button type="button">Copiar</button></div>
+    <details>
+      <summary>Si hiciste el paso 6 y ningún nicho te convence</summary>
+      <div class="pet"><span>Ninguno me convence tal cual. A mí lo que me gusta es esto: [ESCRIBE AQUÍ TU TEMA: una afición, algo de lo que sabes o de lo que hablarías sin cansarte].
+
+Usa el estudio que acabas de hacer. De los nichos de la tabla, dime cuál se puede llevar mejor a mi tema y por qué, apoyándote solo en los datos que ya tienes. Enséñame en una frase cómo queda la receta con mi tema y dame 10 títulos para la primera semana.
+
+Después ponle nombre al canal y escríbeme el guion del primer vídeo: vertical, de unos 25 segundos, en 5 escenas, con la narración de cada escena en español. Usa un dato que esté bien documentado y dame el enlace de la fuente.
+
+Condiciones para los clips, porque se van a generar con inteligencia artificial: sin personajes, logotipos ni imágenes que tengan dueño, sin caras de personas reales, sin texto y sin números en la imagen.</span><button type="button">Copiar</button></div>
+    </details>
+    <img src="img/07_guion.jpg" alt="El guion que escribió ChatGPT: cinco escenas con la imagen y la narración de cada una" loading="lazy">
+    <p class="ojo"><b>Cinco escenas son cinco clips.</b> Más escenas, más créditos y más espera.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">8</span>Pide el vídeo</h2>
+    <p class="donde">CHATGPT · EL MISMO CHAT</p>
+    <div class="pet"><span>Genera con CapCut los clips de este guion y móntame el vídeo en vertical, con narración, subtítulos y música.</span><button type="button">Copiar</button></div>
+    <img src="img/08_pide.jpg" alt="La petición enviada y ChatGPT empezando a montar las cinco escenas en CapCut" loading="lazy">
+  </section>
+
+  <section>
+    <h2><span class="n">9</span>Dale a «Generar»</h2>
+    <p class="donde">CHATGPT · TARJETA DE CAPCUT</p>
+    <img src="img/09_generar.jpg" alt="La tarjeta de CapCut con el modelo, la calidad, la duración, el formato y el botón Generar con sus créditos" loading="lazy">
+    <p>ChatGPT te enseña una tarjeta de CapCut con el modelo, la calidad, la duración, el formato y los créditos que cuesta. No genera nada hasta que pulsas «Generar». Si te saca varias, púlsalas una a una.</p>
+    <p class="ojo"><b>Antes de pulsar, mira que ponga 9:16.</b> Si pone 16:9, «Cambiar ajustes».</p>
+  </section>
+
+  <section>
+    <h2><span class="n">10</span>El vídeo, ya montado</h2>
+    <p class="donde">CHATGPT · EDITOR DE CAPCUT</p>
+    <img src="img/10_editor.jpg" alt="El editor de CapCut dentro de ChatGPT, con el vídeo montado en la línea de tiempo" loading="lazy">
+    <p>Cuando termina, el editor de CapCut aparece dentro de ChatGPT con el vídeo montado: los clips, la narración, los subtítulos y la música, cada cosa en su pista. Dale a reproducir y míralo entero.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">11</span>Lo que no te guste, se lo dices</h2>
+    <p class="donde">CHATGPT · EL MISMO CHAT</p>
+    <p>Con tus palabras. Por ejemplo:</p>
+    <div class="pet"><span>El clip de la escena 3 no me convence: rehazlo más cerca y con más movimiento.</span><button type="button">Copiar</button></div>
+    <img class="estrecho" src="img/11_rehace.jpg" alt="ChatGPT contesta que lo rehace desde cero" loading="lazy">
+    <p>Lo rehace y te vuelve a pedir el clic.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">12</span>Y si quieres tocarlo a mano</h2>
+    <p class="donde">EDITOR DE CAPCUT · LÍNEA DE TIEMPO</p>
+    <img src="img/12_linea.jpg" alt="La línea de tiempo del editor, con los subtítulos, los clips y el audio" loading="lazy">
+    <p>La línea de tiempo se puede editar ahí mismo. Y ese mismo proyecto se abre en CapCut con tu cuenta.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">13</span>Súbelo a tu canal</h2>
+    <p>Descarga el vídeo y súbelo a YouTube como Short. Para el siguiente, vuelve al paso 7 con otro título de la lista.</p>
+  </section>
+
+  <section class="fin">
+    <h2>Los dos enlaces</h2>
+    <div class="btns" style="position:static;padding:0;background:none">
+      <a class="btn pri" href="https://www.capcut.com/tools/capcut-x-codex?utm_medium=social&amp;utm_source=instagram&amp;utm_campaign=edrian.exe" target="_blank" rel="noopener">Página de CapCut</a>
+      <a class="btn sec" href="https://chatgpt.com/download" target="_blank" rel="noopener">Descargar ChatGPT</a>
+    </div>
+  </section>
+
+  <footer>Colaboración pagada con CapCut. · edrian.exe</footer>
+</div>
+<script>
+  document.querySelectorAll('.pet button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = b.parentNode.querySelector('span').textContent;
+      var hecho = function () { b.textContent = 'Copiado ✓'; b.classList.add('ok'); setTimeout(function () { b.textContent = 'Copiar'; b.classList.remove('ok'); }, 3000); };
+      var viejo = function () {
+        var a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.position = 'fixed'; a.style.left = '-9999px';
+        document.body.appendChild(a); a.select(); a.setSelectionRange(0, t.length);
+        try { document.execCommand('copy'); hecho(); } catch (e) { b.textContent = 'Mantén pulsado el texto'; }
+        document.body.removeChild(a);
+      };
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).then(hecho, viejo); } else { viejo(); }
+    });
+  });
+</script>
+</body>
+</html>
